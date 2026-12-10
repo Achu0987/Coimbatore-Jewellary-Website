@@ -1,7 +1,10 @@
 import Booking from "@/components/Booking";
+import Diamonds from "@/components/Diamonds";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Photo from "@/components/Photo";
+import Rise from "@/components/Rise";
+import TempleScene from "@/components/TempleScene";
 import { AddToVisit, VisitProvider } from "@/components/Visit";
 import { photoCredits, site } from "@/lib/site";
 
@@ -15,49 +18,31 @@ export default function Home() {
       <main>
         <Hero />
 
-        <section id="temple" className="temple">
-          <div className="temple-portrait">
-            <Photo name="temple" widths={[800, 1600]} width={1600} height={2400} sizes={half}
+        <TempleScene
+          portrait={
+            <Photo name="temple" widths={[800, 1600]} width={1600} height={2400} sizes="100vw"
               alt="A woman in a mustard silk saree holding a long temple necklace, with Lakshmi coins and pendants in gold" />
+          }
+        >
+          <div id="temple" className="temple-text">
+            <h2><Rise text="Temple gold" /></h2>
+            <p>
+              This style began as ornament for the deities of South Indian temples. Dancers wore it, then
+              brides. Look closely and you will find Lakshmi seated in the pendant and a row of small
+              coins along the chain.
+            </p>
+            <AddToVisit item="Temple jewellery" />
           </div>
-          <div className="temple-side">
-            <div className="temple-text">
-              <h2>Temple gold</h2>
-              <p>
-                This style began as ornament for the deities of South Indian temples. Dancers wore it, then
-                brides. Look closely and you will find Lakshmi seated in the pendant and a row of small
-                coins along the chain.
-              </p>
-              <AddToVisit item="Temple jewellery" />
-            </div>
-            <div className="temple-set">
-              <Photo name="lakshmi" widths={[800, 1400]} width={1400} height={1750} sizes={half}
-                alt="Two gold Lakshmi necklaces and a pair of bell earrings displayed on black velvet" />
-            </div>
+          <div className="temple-set open">
+            <Photo name="lakshmi" widths={[800, 1400]} width={1400} height={1750} sizes={half}
+              alt="Two gold Lakshmi necklaces and a pair of bell earrings displayed on black velvet" />
           </div>
-        </section>
+        </TempleScene>
 
-        <section id="diamonds" className="diamonds">
-          <div className="diamonds-ring">
-            <Photo name="ring" widths={[900, 1800]} width={1800} height={1800} sizes="(max-width: 799px) 130vw, 84vw"
-              alt="A round solitaire diamond ring reflected on a black surface" />
-          </div>
-          <div className="diamonds-text">
-            <h2>Diamonds</h2>
-            <p>
-              Try the ring on and walk to the daylight. A well-cut stone stays bright away from the
-              counter lamps.
-            </p>
-            <p>
-              Then ask for its grading report. It lists the cut, colour, clarity and carat weight, so you
-              can compare two stones fairly.
-            </p>
-            <AddToVisit item="Diamonds" />
-          </div>
-        </section>
+        <Diamonds />
 
         <section id="everyday" className="everyday">
-          <h2>Gold for an ordinary Tuesday</h2>
+          <h2><Rise text="Gold for an ordinary Tuesday" /></h2>
           <figure>
             <div className="open">
               <Photo name="bangles" widths={[900, 1800]} width={1800} height={1203} sizes="(max-width: 799px) 100vw, 64vw"
@@ -84,7 +69,7 @@ export default function Home() {
 
         <section className="before">
           <div className="before-text">
-            <h2>Bring the saree</h2>
+            <h2><Rise text="Bring the saree" /></h2>
             <p className="lead">Gold looks different against every silk. A little preparation makes the visit count.</p>
             <dl>
               <div>
@@ -117,7 +102,7 @@ export default function Home() {
               alt="Hands with henna, gold bangles and rings resting on a silk saree" />
           </div>
           <div className="visit-form">
-            <h2>Come and try it on</h2>
+            <h2><Rise text="Come and try it on" /></h2>
             <Booking />
           </div>
         </section>
@@ -139,7 +124,7 @@ export default function Home() {
             <br /><a href="#visit">Book a store visit</a>
           </address>
         </div>
-        <p className="footer-name" lang="ta">{site.nameTamil}</p>
+        <p className="footer-name" lang="ta"><Rise text={site.nameTamil} letters /></p>
         <p className="credits">
           Photographs from Pexels:{" "}
           {photoCredits.map(([label, id], i) => (

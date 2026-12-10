@@ -41,6 +41,8 @@ button { cursor: pointer; }
 /* Actions */
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 3.5rem; padding: 0.5rem 1.75rem; background: var(--turmeric); color: var(--ink); font-weight: 600; transition: background-color 180ms ease, transform 140ms var(--ease); }
 .button:hover { background: var(--turmeric-light); }
+.choice span { transition: background-color 180ms ease, color 180ms ease, transform 140ms var(--ease); }
+.choice:active span { transform: scale(0.96); }
 .button:active, .add:active { transform: scale(0.97); }
 .button-dark { background: var(--ink); color: var(--light); }
 .button-dark:hover { background: var(--lac); }
@@ -60,15 +62,25 @@ button { cursor: pointer; }
 .hero { position: relative; background: var(--night); }
 .hero-stage { position: relative; }
 .hero-frame { position: relative; height: 100svh; min-height: 36rem; overflow: hidden; }
-.hero-frame::after { content: ""; position: absolute; inset: 0; background: var(--night); opacity: 0; animation: lamp 1.5s var(--ease) backwards; pointer-events: none; }
+.hero-frame::after { content: ""; position: absolute; inset: 0; background: var(--night); opacity: 0; animation: lamp 1.6s cubic-bezier(0.33, 1, 0.68, 1) 3.5s backwards; pointer-events: none; }
+/* The dark waits for the photograph so the lamp can open on it; without WebGL it lifts at once. */
+.hero-frame.is-plain::after { animation: lamp-plain 1.6s cubic-bezier(0.33, 1, 0.68, 1); }
+.is-lit::after { display: none; }
+.is-lit img { visibility: hidden; }
+.is-live canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 20% 0; }
 .hero-intro { position: absolute; left: 56%; right: var(--edge); top: 0; height: 100svh; min-height: 36rem; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
 .hero-intro h1 { font-size: clamp(2.5rem, 5.3vw, 6rem); white-space: nowrap; }
 .hero-intro p { max-width: 29rem; margin: 2rem 0 2.25rem; }
-.hero-intro > * { animation: rise 900ms var(--ease) backwards; }
-.hero-intro > :nth-child(2) { animation-delay: 90ms; }
-.hero-intro > :nth-child(3) { animation-delay: 180ms; }
-@keyframes lamp { from { opacity: 0.85; } }
+.line { display: block; overflow: clip; overflow-clip-margin: 0.04em; padding-bottom: 0.2em; margin-bottom: -0.2em; }
+.line > span { display: block; }
+.hero-intro .line > span { animation: climb 1100ms var(--ease) backwards; }
+.hero-intro .line + .line > span { animation-delay: 110ms; }
+.hero-intro p, .hero-intro .button { animation: rise 900ms var(--ease) 260ms backwards; }
+.hero-intro .button { animation-delay: 350ms; }
+@keyframes climb { from { transform: translateY(125%); } }
+@keyframes lamp { from { opacity: 0.96; } }
+@keyframes lamp-plain { from { opacity: 0.96; } }
 @keyframes rise { from { opacity: 0; transform: translateY(28px); } }
 
 .pieces { padding: 6rem var(--edge); }
@@ -76,7 +88,7 @@ button { cursor: pointer; }
 .piece img { width: 100%; height: auto; margin-bottom: 1.25rem; }
 .piece .tamil { font: 400 var(--lead) / 1.5 var(--display); color: var(--turmeric); }
 
-.is-live { height: 450svh; }
+.hero.is-live { height: 450svh; }
 .wedding-anchor { position: absolute; top: 70svh; }
 .is-live .hero-stage { position: sticky; top: 0; height: 100svh; min-height: 36rem; overflow: hidden; }
 .is-live .hero-frame { height: 100%; }
@@ -86,7 +98,10 @@ button { cursor: pointer; }
 .is-live .pieces { padding: 0; }
 .is-live .pieces-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .is-live .pieces ul { display: block; margin: 0; }
-.is-live .piece { position: absolute; left: 65%; right: var(--edge); top: 48%; transform: translateY(calc(-50% + 28px)); opacity: 0; visibility: hidden; transition: opacity 250ms ease, transform 250ms ease, visibility 250ms; }
+.is-live .piece .line > span { transform: translateY(125%); transition: transform 250ms ease; }
+.is-live .piece.is-on .line > span { transform: none; transition: transform 1000ms var(--ease) 100ms; }
+.is-live .piece { position: absolute; left: 65%; right: var(--edge); top: 48%; transform: translateY(calc(-50% + 28px)); opacity: 0; visibility: hidden; }
+.is-moved .piece { transition: opacity 250ms ease, transform 250ms ease, visibility 250ms; }
 .is-live .piece.is-on { opacity: 1; visibility: visible; transform: translateY(-50%); transition: opacity 700ms var(--ease) 120ms, transform 800ms var(--ease) 120ms, visibility 0s; }
 .is-live .piece img { display: none; }
 .is-live .piece h3 { font-size: clamp(2.5rem, 4.8vw, 5.25rem); line-height: 1; letter-spacing: -0.025em; white-space: nowrap; }
@@ -106,18 +121,31 @@ button { cursor: pointer; }
 .temple-set img { width: 100%; height: auto; }
 
 /* Diamonds. The photograph's own black is the ground. */
-.diamonds { background: #000; min-height: 100svh; display: grid; grid-template-columns: 36% 1fr; align-items: center; overflow: clip; }
+.diamonds { position: relative; background: #000; }
+.diamonds-stage { position: relative; min-height: 100svh; display: grid; grid-template-columns: 36% 1fr; align-items: center; overflow: clip; }
 .diamonds-ring { grid-area: 1 / 2; position: relative; height: 100%; min-height: 50vw; }
 .diamonds-ring img { position: absolute; width: 170%; height: auto; left: -35%; top: 50%; translate: 0 -50%; }
 .diamonds-text { grid-area: 1 / 1; position: relative; padding: 6rem 0 6rem var(--edge); }
 .diamonds-text h2 { margin-bottom: 2rem; }
 .diamonds-text p { max-width: 27rem; margin-top: 1.25rem; }
 .diamonds-text .add { margin-top: 1rem; }
+.diamonds.is-live { height: 260svh; }
+.diamonds-anchor { position: absolute; top: 150svh; }
+.diamonds.is-live .diamonds-stage { position: sticky; top: 0; height: 100svh; }
+.diamonds.is-live .diamonds-ring { position: absolute; grid-area: 1 / 1 / -1 / -1; inset: 0; height: auto; min-height: 0; overflow: hidden; }
+.diamonds.is-live .diamonds-ring img { left: 0; top: 0; translate: none; transform-origin: 0 0; }
+.diamonds.is-live .diamonds-text > * { opacity: 0; visibility: hidden; transform: translateY(36px); transition: opacity 250ms ease, transform 250ms ease, visibility 250ms; }
+.diamonds.is-settled .diamonds-text > * { opacity: 1; visibility: visible; transform: none; transition: opacity 800ms var(--ease), transform 1000ms var(--ease), visibility 0s; }
+.diamonds.is-settled .diamonds-text > :nth-child(2) { transition-delay: 90ms; }
+.diamonds.is-settled .diamonds-text > :nth-child(3) { transition-delay: 180ms; }
+.diamonds.is-settled .diamonds-text > :nth-child(4) { transition-delay: 270ms; }
 
 /* Everyday */
 .everyday { background: var(--jasmine); color: var(--ink); padding: clamp(6rem, 10vw, 10rem) var(--edge); display: grid; grid-template-columns: 2.25fr 1fr; gap: clamp(3rem, 5vw, 5rem) var(--edge); }
 .everyday h2 { grid-column: 1 / -1; }
-.everyday img { width: 100%; height: auto; }
+.everyday .open { overflow: clip; }
+.everyday img { width: 100%; height: auto; transition: scale 1200ms var(--ease); }
+.everyday figure:hover img { scale: 1.04; }
 .everyday figcaption { padding-top: 1.25rem; }
 .everyday h3 span { margin-left: 0.4em; color: var(--lac); }
 .everyday :focus-visible, .visit :focus-visible { outline-color: var(--ink); }
@@ -141,7 +169,7 @@ button { cursor: pointer; }
 .choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .choice { position: relative; }
 .choice input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-.choice span { display: flex; align-items: center; min-height: 2.75rem; padding: 0.25rem 1rem; background: var(--turmeric-light); transition: background-color 180ms ease, color 180ms ease; }
+.choice span { display: flex; align-items: center; min-height: 2.75rem; padding: 0.25rem 1rem; background: var(--turmeric-light); }
 .choice:hover span { background: var(--jasmine); }
 .choice input:checked + span { background: var(--lac); color: var(--light); }
 .choice input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
@@ -161,22 +189,27 @@ button { cursor: pointer; }
 .footer-name { font: 400 16.5vw / 1.3 var(--display); color: var(--turmeric); white-space: nowrap; text-align: center; margin-top: 2rem; }
 .credits { font-size: var(--small); color: var(--light-soft); }
 
+/* Headings climb out from behind their baseline (Rise.js) */
+.rise-mask { display: inline-block; overflow: clip; vertical-align: top; padding: 0.12em 0.04em 0.22em; margin: -0.12em -0.04em -0.22em; }
+.rise-mask > span { display: inline-block; transition: transform 1200ms var(--ease) calc(var(--i) * 85ms); }
+.is-waiting .rise-mask > span { transform: translateY(135%); transition: none; }
+.footer-name .rise-mask { padding: 0; margin: 0; }
+
 /* Scroll-linked entrances. The page is complete without them. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .temple-text > *, .diamonds-text > *, .everyday h2, .everyday figcaption > *, .before-text > h2, .before-text > .lead, .visit-form > h2, .footer-top > * { animation: lift linear backwards; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    .temple-text > :not(h2), .everyday figcaption > *, .before-text > .lead, .footer-top > * { animation: lift linear backwards; animation-timeline: view(); animation-range: entry 0% entry 90%; }
     .before dl > div { animation: lift linear backwards; animation-timeline: view(); animation-range: entry 0% entry 100%; }
     .open { animation: open linear backwards; animation-timeline: view(); animation-range: entry 0% cover 35%; }
-    .temple-portrait img, .visit-photo img { animation: settle linear both; animation-timeline: view(); animation-range: cover; }
-    .diamonds-ring img { animation: approach linear both; animation-timeline: view(); animation-range: cover 0% cover 60%; }
-    .footer-name { animation: surface linear backwards; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    .visit-photo img, .temple:not(.is-live) .temple-portrait img { animation: settle linear both; animation-timeline: view(); animation-range: cover; }
+    .everyday figure:last-child { animation: drift linear both; animation-timeline: view(); animation-range: cover; }
+    .everyday img { animation: settle linear both; animation-timeline: view(); animation-range: cover; }
   }
 }
 @keyframes lift { from { transform: translateY(48px); } }
 @keyframes open { from { clip-path: inset(18% 12%); } to { clip-path: inset(0); } }
 @keyframes settle { from { transform: scale(1.12); } to { transform: scale(1); } }
-@keyframes approach { from { transform: scale(0.72); } to { transform: scale(1); } }
-@keyframes surface { from { transform: translateY(25%); } }
+@keyframes drift { from { transform: translateY(5rem); } to { transform: translateY(-2rem); } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -205,12 +238,16 @@ button { cursor: pointer; }
   .temple, .before, .visit, .everyday, .footer-top { grid-template-columns: 1fr; }
   .temple-text, .before-text, .visit-form { padding: 4.5rem var(--edge); }
   .temple-portrait { aspect-ratio: 4 / 5; }
+  .temple.is-live .temple-portrait img { transform: scale(calc(1.5 - var(--q, 1) * 0.5)); }
   .temple-set { margin-left: 0; }
-  .diamonds { grid-template-columns: 1fr; }
-  .diamonds { min-height: 0; }
+  .diamonds-stage { grid-template-columns: 1fr; min-height: 0; }
+  .diamonds.is-live { height: 230svh; }
+  .diamonds.is-live .diamonds-stage { align-items: end; }
   .diamonds-ring { grid-area: auto; height: 90vw; min-height: 0; }
   .diamonds-ring img { width: 190%; left: -45%; }
   .diamonds-text { grid-area: auto; padding: 0 var(--edge) 6rem; }
+  .is-live .diamonds-text { padding-bottom: 2.5rem; }
+  .is-live .diamonds-text h2 { margin-bottom: 1rem; }
   .before-photo { order: -1; aspect-ratio: 4 / 5; }
   .visit-photo { aspect-ratio: 3 / 2; }
   .fields { grid-template-columns: 1fr; }
@@ -222,4 +259,12 @@ button { cursor: pointer; }
 
 @media (max-width: 599px) {
   .hero-intro .button, .booking-form .button { width: 100%; }
+}
+
+/* Side by side only: the portrait is a full-screen close-up that draws back to its half. */
+@media (min-width: 800px) and (min-aspect-ratio: 6/5) {
+  .temple.is-live { --q: 0; display: block; }
+  .temple.is-live .temple-portrait { position: sticky; top: 0; z-index: 1; height: 100svh; clip-path: inset(0 calc(var(--q) * 50%) 0 0); }
+  .temple.is-live .temple-portrait img { inset: 50% auto auto 50%; width: max(100vw, 136svh); height: auto; transform: translate(-50%, -50%) translateX(calc(var(--q) * -25vw)) scale(calc(1.04 - var(--q) * 0.52)); will-change: transform; }
+  .temple.is-live .temple-side { margin: -100svh 0 0 50%; padding-top: 150svh; }
 }
