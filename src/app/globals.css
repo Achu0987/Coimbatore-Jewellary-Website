@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+:root {
+  --night: #0b0808;
+  --lac: #64192a; /* the red cloth behind temple gold */
+  --lac-deep: #4b101e;
+  --jasmine: #f1f3ec;
+  --jasmine-deep: #e2e6da;
+  --turmeric: #e5a52f;
+  --turmeric-light: #f2c261;
+  --ink: #260b11;
+  --light: #f8f4f2;
+  --light-soft: #f3c3ca;
+
+  --display: var(--font-tiro), serif;
+  --text: var(--font-mukta), sans-serif;
+  --small: 0.9375rem;
+  --body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --lead: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+  --head: clamp(2.5rem, 1.5rem + 4.4vw, 5.5rem);
+
+  --edge: clamp(1.25rem, 2.5vw, 2.5rem);
+  --inner: clamp(2rem, 6vw, 6rem);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html { scroll-behavior: smooth; background: var(--night); scrollbar-color: var(--turmeric) var(--night); }
+body { background: var(--night); color: var(--light); font: 400 var(--body) / 1.55 var(--text); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; }
+h1, h2 { font-size: var(--head); line-height: 1; letter-spacing: -0.025em; }
+h3 { font-size: var(--lead); line-height: 1.2; }
+p, dd { text-wrap: pretty; }
+img { display: block; max-width: none; }
+button { cursor: pointer; }
+::selection { background: var(--turmeric); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--turmeric); outline-offset: 4px; }
+.lead { font: 400 var(--lead) / 1.35 var(--display); }
+.skip { position: absolute; left: var(--edge); top: -5rem; z-index: 20; background: var(--turmeric); color: var(--ink); padding: 0.75rem 1rem; }
+.skip:focus { top: 1rem; }
+
+/* Actions */
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 3.5rem; padding: 0.5rem 1.75rem; background: var(--turmeric); color: var(--ink); font-weight: 600; transition: background-color 180ms ease, transform 140ms var(--ease); }
+.button:hover { background: var(--turmeric-light); }
+.button:active, .add:active { transform: scale(0.97); }
+.button-dark { background: var(--ink); color: var(--light); }
+.button-dark:hover { background: var(--lac); }
+.add { min-height: 2.75rem; text-align: left; font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.35em; transition: text-underline-offset 180ms var(--ease), transform 140ms var(--ease); }
+.add:hover { text-underline-offset: 0.55em; }
+.add.is-added { text-decoration-thickness: 3px; }
+
+/* Header */
+.header { position: absolute; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem var(--edge); }
+.wordmark { font: 400 2rem / 1.4 var(--display); letter-spacing: -0.02em; }
+.nav { display: flex; gap: 2rem; }
+.nav a { padding: 0.6rem 0; font-weight: 500; text-decoration: underline transparent; text-underline-offset: 0.4em; transition: text-decoration-color 180ms ease; }
+.nav a:hover, .footer a:hover { text-decoration-color: currentColor; }
+.menu-button { display: none; min-height: 2.75rem; font-weight: 500; }
+
+/* Hero. Without script or with reduced motion: a photograph, then a list of pieces. */
+.hero { position: relative; background: var(--night); }
+.hero-stage { position: relative; }
+.hero-frame { position: relative; height: 100svh; min-height: 36rem; overflow: hidden; }
+.hero-frame::after { content: ""; position: absolute; inset: 0; background: var(--night); opacity: 0; animation: lamp 1.5s var(--ease) backwards; pointer-events: none; }
+.hero-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 20% 0; }
+.hero-intro { position: absolute; left: 56%; right: var(--edge); top: 0; height: 100svh; min-height: 36rem; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.hero-intro h1 { font-size: clamp(2.5rem, 5.3vw, 6rem); white-space: nowrap; }
+.hero-intro p { max-width: 29rem; margin: 2rem 0 2.25rem; }
+.hero-intro > * { animation: rise 900ms var(--ease) backwards; }
+.hero-intro > :nth-child(2) { animation-delay: 90ms; }
+.hero-intro > :nth-child(3) { animation-delay: 180ms; }
+@keyframes lamp { from { opacity: 0.85; } }
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+
+.pieces { padding: 6rem var(--edge); }
+.pieces ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 3rem 1.25rem; margin-top: 3rem; }
+.piece img { width: 100%; height: auto; margin-bottom: 1.25rem; }
+.piece .tamil { font: 400 var(--lead) / 1.5 var(--display); color: var(--turmeric); }
+
+.is-live { height: 450svh; }
+.wedding-anchor { position: absolute; top: 70svh; }
+.is-live .hero-stage { position: sticky; top: 0; height: 100svh; min-height: 36rem; overflow: hidden; }
+.is-live .hero-frame { height: 100%; }
+.is-live .hero-frame img { position: absolute; left: 0; top: 0; height: auto; transform-origin: 0 0; will-change: transform; }
+.is-live .hero-intro { transition: opacity 350ms ease, visibility 350ms; }
+.is-live .hero-intro[inert] { opacity: 0; visibility: hidden; }
+.is-live .pieces { padding: 0; }
+.is-live .pieces-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.is-live .pieces ul { display: block; margin: 0; }
+.is-live .piece { position: absolute; left: 65%; right: var(--edge); top: 48%; transform: translateY(calc(-50% + 28px)); opacity: 0; visibility: hidden; transition: opacity 250ms ease, transform 250ms ease, visibility 250ms; }
+.is-live .piece.is-on { opacity: 1; visibility: visible; transform: translateY(-50%); transition: opacity 700ms var(--ease) 120ms, transform 800ms var(--ease) 120ms, visibility 0s; }
+.is-live .piece img { display: none; }
+.is-live .piece h3 { font-size: clamp(2.5rem, 4.8vw, 5.25rem); line-height: 1; letter-spacing: -0.025em; white-space: nowrap; }
+.is-live .piece .tamil { margin: 0.75rem 0 1.25rem; }
+.is-live .piece p:not(.tamil) { max-width: 25rem; margin-bottom: 1rem; }
+.piece-nav { position: absolute; right: 0; bottom: 0; display: flex; gap: 1.5rem; padding: 0.75rem var(--edge) 0.75rem 1.5rem; background: var(--night); animation: rise 900ms var(--ease) 300ms backwards; }
+.piece-nav button { min-height: 2.75rem; font-size: var(--small); transition: color 180ms ease; }
+.piece-nav button:hover, .piece-nav [aria-current] { color: var(--turmeric); }
+
+/* Temple */
+.temple { display: grid; grid-template-columns: 1fr 1fr; background: var(--lac); }
+.temple-portrait { position: relative; overflow: clip; }
+.temple-portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.temple-text { padding: clamp(5rem, 9vw, 9rem) var(--edge) clamp(4rem, 6vw, 6rem) var(--inner); }
+.temple-text p { max-width: 33rem; margin: 2rem 0 1rem; }
+.temple-set { margin-left: var(--inner); }
+.temple-set img { width: 100%; height: auto; }
+
+/* Diamonds. The photograph's own black is the ground. */
+.diamonds { background: #000; min-height: 100svh; display: grid; grid-template-columns: 36% 1fr; align-items: center; overflow: clip; }
+.diamonds-ring { grid-area: 1 / 2; position: relative; height: 100%; min-height: 50vw; }
+.diamonds-ring img { position: absolute; width: 170%; height: auto; left: -35%; top: 50%; translate: 0 -50%; }
+.diamonds-text { grid-area: 1 / 1; position: relative; padding: 6rem 0 6rem var(--edge); }
+.diamonds-text h2 { margin-bottom: 2rem; }
+.diamonds-text p { max-width: 27rem; margin-top: 1.25rem; }
+.diamonds-text .add { margin-top: 1rem; }
+
+/* Everyday */
+.everyday { background: var(--jasmine); color: var(--ink); padding: clamp(6rem, 10vw, 10rem) var(--edge); display: grid; grid-template-columns: 2.25fr 1fr; gap: clamp(3rem, 5vw, 5rem) var(--edge); }
+.everyday h2 { grid-column: 1 / -1; }
+.everyday img { width: 100%; height: auto; }
+.everyday figcaption { padding-top: 1.25rem; }
+.everyday h3 span { margin-left: 0.4em; color: var(--lac); }
+.everyday :focus-visible, .visit :focus-visible { outline-color: var(--ink); }
+
+/* Before the visit */
+.before { background: var(--jasmine-deep); color: var(--ink); display: grid; grid-template-columns: 1fr 1fr; }
+.before-text { padding: clamp(6rem, 9vw, 9rem) var(--inner) clamp(6rem, 9vw, 9rem) var(--edge); }
+.before-text .lead { margin: 1.75rem 0 3.5rem; max-width: 30rem; }
+.before dl { display: grid; gap: 2rem; max-width: 36rem; }
+.before dt { font: 400 var(--lead) / 1.25 var(--display); margin-bottom: 0.35rem; }
+.before-photo { position: relative; }
+.before-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 20%; }
+
+/* Visit */
+.visit { background: var(--turmeric); color: var(--ink); display: grid; grid-template-columns: 1fr 1fr; }
+.visit-photo { position: relative; overflow: clip; }
+.visit-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 82% 50%; }
+.visit-form { padding: clamp(5rem, 8vw, 8rem) var(--edge) clamp(5rem, 8vw, 8rem) var(--inner); }
+.booking-form { margin-top: 2.75rem; display: grid; gap: 2rem; justify-items: start; }
+.booking-form legend, .field label { display: block; font-weight: 600; margin-bottom: 0.65rem; }
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.choice { position: relative; }
+.choice input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.choice span { display: flex; align-items: center; min-height: 2.75rem; padding: 0.25rem 1rem; background: var(--turmeric-light); transition: background-color 180ms ease, color 180ms ease; }
+.choice:hover span { background: var(--jasmine); }
+.choice input:checked + span { background: var(--lac); color: var(--light); }
+.choice input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; width: 100%; max-width: 38rem; align-items: start; }
+.field input { width: 100%; min-height: 3.25rem; padding: 0.5rem 1rem; background: var(--jasmine); color: var(--ink); caret-color: var(--lac); }
+.field input[aria-invalid="true"] { outline: 2px solid var(--lac); outline-offset: -2px; }
+.error { margin-top: 0.5rem; color: var(--lac-deep); font-weight: 500; font-size: var(--small); line-height: 1.4; }
+.form-note { margin-top: -1rem; font-size: var(--small); }
+
+/* Footer */
+.footer { background: var(--lac-deep); padding: clamp(5rem, 8vw, 8rem) var(--edge) 1.5rem; overflow: clip; }
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem var(--edge); }
+.footer-top .lead { max-width: 24rem; }
+.footer a { text-decoration: underline transparent; text-underline-offset: 0.3em; transition: text-decoration-color 180ms ease; }
+.footer-top a { display: inline-block; padding: 0.2rem 0; }
+.footer address { font-style: normal; }
+.footer-name { font: 400 16.5vw / 1.3 var(--display); color: var(--turmeric); white-space: nowrap; text-align: center; margin-top: 2rem; }
+.credits { font-size: var(--small); color: var(--light-soft); }
+
+/* Scroll-linked entrances. The page is complete without them. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .temple-text > *, .diamonds-text > *, .everyday h2, .everyday figcaption > *, .before-text > h2, .before-text > .lead, .visit-form > h2, .footer-top > * { animation: lift linear backwards; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+    .before dl > div { animation: lift linear backwards; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    .open { animation: open linear backwards; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+    .temple-portrait img, .visit-photo img { animation: settle linear both; animation-timeline: view(); animation-range: cover; }
+    .diamonds-ring img { animation: approach linear both; animation-timeline: view(); animation-range: cover 0% cover 60%; }
+    .footer-name { animation: surface linear backwards; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  }
+}
+@keyframes lift { from { transform: translateY(48px); } }
+@keyframes open { from { clip-path: inset(18% 12%); } to { clip-path: inset(0); } }
+@keyframes settle { from { transform: scale(1.12); } to { transform: scale(1); } }
+@keyframes approach { from { transform: scale(0.72); } to { transform: scale(1); } }
+@keyframes surface { from { transform: translateY(25%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 1ms !important; }
+}
+
+@media (max-width: 799px), (max-aspect-ratio: 6/5) {
+  :root { --frame: calc(100svh - 21rem); }
+  .menu-button { display: block; position: relative; z-index: 2; }
+  .wordmark { position: relative; z-index: 2; }
+  .nav { display: none; }
+  .nav.is-open { display: flex; flex-direction: column; gap: 0; position: absolute; inset: 0 0 auto; background: var(--lac-deep); padding: 5.5rem var(--edge) 2rem; }
+  .nav a { font: 400 2rem / 1.2 var(--display); }
+
+  .hero-frame, .is-live .hero-frame { height: var(--frame); min-height: 0; }
+  .hero-frame img { object-position: 33% 0; }
+  .hero-intro { position: static; height: auto; min-height: 0; padding: 1.75rem var(--edge) 2rem; }
+  .hero-intro h1 { font-size: clamp(2.25rem, 11vw, 4rem); }
+  .hero-intro p { margin: 1rem 0 1.5rem; line-height: 1.45; }
+  .is-live .hero-stage { min-height: 0; }
+  .is-live .hero-intro { position: absolute; inset: var(--frame) 0 auto; }
+  .is-live .piece, .is-live .piece.is-on { left: var(--edge); top: calc(var(--frame) + 1.75rem); transform: none; }
+  .is-live .piece .tamil { margin: 0.35rem 0 0.5rem; }
+  .piece-nav { display: none; }
+
+  .temple, .before, .visit, .everyday, .footer-top { grid-template-columns: 1fr; }
+  .temple-text, .before-text, .visit-form { padding: 4.5rem var(--edge); }
+  .temple-portrait { aspect-ratio: 4 / 5; }
+  .temple-set { margin-left: 0; }
+  .diamonds { grid-template-columns: 1fr; }
+  .diamonds { min-height: 0; }
+  .diamonds-ring { grid-area: auto; height: 90vw; min-height: 0; }
+  .diamonds-ring img { width: 190%; left: -45%; }
+  .diamonds-text { grid-area: auto; padding: 0 var(--edge) 6rem; }
+  .before-photo { order: -1; aspect-ratio: 4 / 5; }
+  .visit-photo { aspect-ratio: 3 / 2; }
+  .fields { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 600px) and (max-width: 799px), (min-width: 600px) and (max-aspect-ratio: 6/5) {
+  :root { --frame: calc(100svh - 25rem); }
+}
+
+@media (max-width: 599px) {
+  .hero-intro .button, .booking-form .button { width: 100%; }
+}
